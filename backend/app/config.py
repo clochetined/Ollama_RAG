@@ -2,8 +2,8 @@ from pydantic_settings import BaseSettings
 
 
 class AtlassianSettings(BaseSettings):
-    base_url: str = ""
-    email: str = ""
+    url: str = ""
+    username: str = ""
     api_token: str = ""
 
     model_config = {"env_prefix": "ATLASSIAN_"}

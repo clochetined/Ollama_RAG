@@ -26,8 +26,8 @@ class AtlassianContentProvider(IKnowledgeSource):
     def _get_jira(self) -> Jira:
         if self._jira is None:
             self._jira = Jira(
-                url=self._settings.base_url,
-                username=self._settings.email,
+                url=self._settings.url,
+                username=self._settings.username,
                 password=self._settings.api_token,
             )
         return self._jira
@@ -35,8 +35,8 @@ class AtlassianContentProvider(IKnowledgeSource):
     def _get_confluence(self) -> Confluence:
         if self._confluence is None:
             self._confluence = Confluence(
-                url=self._settings.base_url,
-                username=self._settings.email,
+                url=self._settings.url,
+                username=self._settings.username,
                 password=self._settings.api_token,
             )
         return self._confluence
@@ -102,7 +102,7 @@ class AtlassianContentProvider(IKnowledgeSource):
             if comments_text:
                 content += f"Comments:{comments_text}\n"
 
-            url = f"{self._settings.base_url}/browse/{key}"
+            url = f"{self._settings.url}/browse/{key}"
             documents.append(
                 Document(
                     content=content,
@@ -141,7 +141,7 @@ class AtlassianContentProvider(IKnowledgeSource):
             )
             content = self._parse_html(body_html)
 
-            url = f"{self._settings.base_url}/wiki/spaces/{space_key}/pages/{page_id}"
+            url = f"{self._settings.url}/wiki/spaces/{space_key}/pages/{page_id}"
             documents.append(
                 Document(
                     content=f"Confluence Page: {title}\n\n{content}",
